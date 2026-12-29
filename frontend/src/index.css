@@ -1,0 +1,249 @@
+@import "tailwindcss";
+
+@theme {
+  --color-void: #0E1013;
+  --color-panel: #14171C;
+  --color-surface: #181C22;
+  --color-elevated: #1F242C;
+  --color-line: #262C36;
+  --color-line-strong: #37404F;
+
+  --color-chalk: #F2F4F7;
+  --color-pewter: #9AA3B2;
+  --color-graphite: #656F80;
+
+  --color-volt: #C7F25A;
+  --color-volt-hover: #D4F778;
+  --color-volt-ink: #101408;
+
+  --color-mint: #4FD1A5;
+  --color-mint-soft: rgba(79, 209, 165, 0.12);
+
+  --color-amber: #F2B84B;
+  --color-amber-soft: rgba(242, 184, 75, 0.12);
+
+  --color-coral: #F0645C;
+  --color-coral-soft: rgba(240, 100, 92, 0.13);
+
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-void);
+    color: var(--color-chalk);
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: var(--color-void);
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Precision dark scrollbars */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2C333F;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #414B5C;
+  }
+}
+
+/* ---------- Motion System ---------- */
+
+@keyframes panelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes inspectorSlide {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes fadeBackdrop {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes toastSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes barDrain {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+@keyframes tickPulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 0 0 rgba(79, 209, 165, 0.55);
+  }
+  50% {
+    opacity: 0.7;
+    box-shadow: 0 0 0 5px rgba(79, 209, 165, 0);
+  }
+}
+
+@keyframes stepperPop {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.16); color: var(--color-volt); }
+  100% { transform: scale(1); }
+}
+
+@keyframes shakeX {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-6px); }
+  45% { transform: translateX(6px); }
+  70% { transform: translateX(-3px); }
+  90% { transform: translateX(3px); }
+}
+
+@keyframes scanSweep {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes barcodeReveal {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+.anim-panel {
+  animation: panelEnter 420ms var(--ease-snap) both;
+}
+
+.anim-inspector {
+  animation: inspectorSlide 340ms var(--ease-snap) both;
+}
+
+.anim-modal {
+  animation: modalZoom 280ms var(--ease-snap) both;
+}
+
+.anim-backdrop {
+  animation: fadeBackdrop 200ms ease-out both;
+}
+
+.anim-toast {
+  animation: toastSlideUp 320ms var(--ease-snap) both;
+}
+
+.anim-drain {
+  transform-origin: left center;
+  animation: barDrain 3400ms linear forwards;
+}
+
+.anim-live-dot {
+  animation: tickPulse 2s ease-out infinite;
+}
+
+.anim-stepper-pop {
+  animation: stepperPop 280ms var(--ease-snap);
+}
+
+.anim-shake {
+  animation: shakeX 360ms ease-in-out;
+}
+
+.anim-barcode {
+  animation: barcodeReveal 520ms var(--ease-snap) both;
+}
+
+.skeleton-dark {
+  background: linear-gradient(90deg, #181C22 25%, #232933 50%, #181C22 75%);
+  background-size: 200% 100%;
+  animation: scanSweep 1.5s linear infinite;
+}
+
+.tile-hover {
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 260ms var(--ease-snap),
+    box-shadow 260ms var(--ease-snap);
+}
+.tile-hover:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-line-strong);
+  box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.85);
+}
+
+.btn-snap {
+  transition:
+    transform 140ms var(--ease-snap),
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+.btn-snap:active {
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

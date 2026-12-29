@@ -1,0 +1,58 @@
+export const SAMPLE_PRODUCTS = [
+  {
+    id: 201,
+    name: 'Machined Aluminum Dock',
+    description: 'CNC-milled dual-bay USB-C desk hub with braided coaxial lead.',
+    price: 129.0,
+    quantity: 22,
+  },
+  {
+    id: 202,
+    name: 'Tactile Rotary Controller',
+    description: 'Weighted steel dial encoder for timeline scrubbing and volume control.',
+    price: 89.5,
+    quantity: 4,
+  },
+  {
+    id: 203,
+    name: 'Low-Profile Mechanical Deck',
+    description: '75% wireless anodized keyboard with hot-swap linear switches.',
+    price: 185.0,
+    quantity: 14,
+  },
+  {
+    id: 204,
+    name: 'Modular Cable Channel',
+    description: 'Under-desk matte carbon tray with magnetic snap latches, 90cm.',
+    price: 44.0,
+    quantity: 31,
+  },
+  {
+    id: 205,
+    name: 'Articulated Mic Boom Arm',
+    description: 'Internal-spring broadcast arm with silent damped joints.',
+    price: 112.0,
+    quantity: 0,
+  },
+  {
+    id: 206,
+    name: 'Thermal Label Printer',
+    description: 'Compact 300 DPI direct thermal unit for shipping and shelf barcodes.',
+    price: 158.0,
+    quantity: 3,
+  },
+  {
+    id: 207,
+    name: 'Precision Screwdriver Kit',
+    description: '48 magnetic S2 steel bits housed in a spring-eject aluminum case.',
+    price: 54.0,
+    quantity: 19,
+  },
+  {
+    id: 208,
+    name: 'Studio Monitor Isolation Pads',
+    description: 'High-density acoustic wedges rated for 5"–7" nearfield speakers.',
+    price: 36.0,
+    quantity: 2,
+  },
+]
