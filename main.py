@@ -39,7 +39,9 @@ def init_db():
 @app.get("/products")
 #dependency injection
 def get_all_products(db: Session=Depends(get_db)):
-    return products
+    db_products = db.query(database_models.Product).all()
+    
+    return db_products
 
 @app.get("/product/{id}")
 def get_product(id:int):
