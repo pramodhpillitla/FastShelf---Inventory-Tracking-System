@@ -35,6 +35,8 @@ def init_db():
         for p in products:
             db.query(database_models.Product(**p.model_dump()))
 
+    db.commit()
+
 
 @app.get("/products")
 #dependency injection
@@ -56,6 +58,9 @@ def get_product(id:int, db: Session=Depends(get_db)):
 @app.post("/product")
 def add_product(p: Product, db: Session=Depends(get_db)):
     db.add(database_models.Product(**p.model_dump))
+
+    db.commit()
+
     return p
 
 @app.patch("/product")
