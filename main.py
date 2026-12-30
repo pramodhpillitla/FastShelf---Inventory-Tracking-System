@@ -45,7 +45,7 @@ def get_all_products(db: Session=Depends(get_db)):
 
     return db_products
 
-@app.get("/product/{id}")
+@app.get("/products/{id}")
 def get_product(id:int, db: Session=Depends(get_db)):
 
     db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
@@ -55,15 +55,15 @@ def get_product(id:int, db: Session=Depends(get_db)):
 
     return "Product not found"
 
-@app.post("/product")
+@app.post("/products")
 def add_product(p: Product, db: Session=Depends(get_db)):
-    db.add(database_models.Product(**p.model_dump))
+    db.add(database_models.Product(**p.model_dump()))
 
     db.commit()
 
     return p
 
-@app.patch("/product")
+@app.patch("/products")
 def update_product(id:int, p: Product, db: Session=Depends(get_db)):
     db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
     if db_product:
@@ -79,7 +79,7 @@ def update_product(id:int, p: Product, db: Session=Depends(get_db)):
     else:
         return "Product not found"
 
-    @app.delete("/product")
+    @app.delete("/products")
     def delete_product(id:int, db: Session=Depends(get_db)):
         db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
 
