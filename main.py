@@ -2,7 +2,6 @@ from fastapi import Depends, FastAPI
 from models import Product
 from database import session, engine
 import database_models
-
 from sqlalchemy.orm import Session
 
 
@@ -37,8 +36,8 @@ def init_db():
             db.query(database_models.Product(**p.model_dump()))
 
 
-
 @app.get("/products")
+#dependency injection
 def get_all_products(db: Session=Depends(get_db)):
     return products
 
