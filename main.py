@@ -29,7 +29,7 @@ def get_db():
 
 def init_db():
     db = session()
-    count = db.query(database_models.Product).count
+    count = db.query(database_models.Product).count()
     
     if count == 0:
         for p in products:
@@ -63,7 +63,7 @@ def add_product(p: Product, db: Session=Depends(get_db)):
 
     return p
 
-@app.patch("/products")
+@app.patch("/products/{id}")
 def update_product(id:int, p: Product, db: Session=Depends(get_db)):
     db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
     if db_product:
@@ -79,7 +79,7 @@ def update_product(id:int, p: Product, db: Session=Depends(get_db)):
     else:
         return "Product not found"
 
-    @app.delete("/products")
+    @app.delete("/products/{id}")
     def delete_product(id:int, db: Session=Depends(get_db)):
         db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
 
