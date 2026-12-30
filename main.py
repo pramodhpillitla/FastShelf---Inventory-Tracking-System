@@ -1,7 +1,64 @@
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
+from models import Product
+from database import session, engine
+import database_models
+
+from sqlalchemy.orm import Session
+
 
 app = FastAPI()
+
+database_models.base.metadata.create_all(bind=engine)
 
 @app.get("/")
 def greet():
     return "Welcome to FastShelf"
+
+products = [
+    Product(id=1, name="mobile",description="A smartphone",price=39999, quantity=50),
+    Product(id=2, name="laptop", description="A Laptop", price=99999, quantity=100)
+]
+
+def get_db():
+    db = session()
+
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+def init_db():
+    db = session()
+    count = db.query(database_models.Product).count
+    
+    if count == 0:
+        for p in products:
+            db.query(database_models.Product(**p.model_dump()))
+
+
+
+@app.get("/products")
+def get_all_products(db: Session=Depends(get_db)):
+    return products
+
+@app.get("/product/{id}")
+def get_product(id:int):
+    for product in products:
+        if product.id == id:
+            return product
+
+    return "Product not found"
+
+@app.post("/product")
+def add_product(p: Product):
+    products.append(p)
+    return p
+
+@app.patch("/product")
+def update_product(id:int, p: Product):
+    for i in range(len(products)):
+        if products[i].id == id:
+            products[i] = p
+            return p
+    return "Product not found"
