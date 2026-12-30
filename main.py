@@ -64,9 +64,17 @@ def add_product(p: Product, db: Session=Depends(get_db)):
     return p
 
 @app.patch("/product")
-def update_product(id:int, p: Product):
-    for i in range(len(products)):
-        if products[i].id == id:
-            products[i] = p
-            return p
-    return "Product not found"
+def update_product(id:int, p: Product, db: Session=Depends(get_db)):
+    db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+    if db_product:
+        db_product.name = p.name
+        db_product.description = p.description
+        db_product.price = p.price
+        db_product.quantity = p.quantity
+
+        db.commit() #don't forget to commit😅
+
+        return "Updated successfully!"
+
+    else:
+        return "Product not found"
