@@ -78,3 +78,15 @@ def update_product(id:int, p: Product, db: Session=Depends(get_db)):
 
     else:
         return "Product not found"
+
+    @app.delete("/product")
+    def delete_product(id:int, db: Session=Depends(get_db)):
+        db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+
+        if db_product:
+            db.delete(db_product)
+            db.commit() #yeah commitment is important
+
+            return "product deleted sucessfully!"
+        else:
+            return "Product not found!"
