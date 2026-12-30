@@ -40,14 +40,16 @@ def init_db():
 #dependency injection
 def get_all_products(db: Session=Depends(get_db)):
     db_products = db.query(database_models.Product).all()
-    
+
     return db_products
 
 @app.get("/product/{id}")
-def get_product(id:int):
-    for product in products:
-        if product.id == id:
-            return product
+def get_product(id:int, db: Session=Depends(get_db)):
+
+    db_product = db.query(database_models.Product).filter(database_models.Product.id == id).first()
+
+    if db_product:
+        return db_product
 
     return "Product not found"
 
