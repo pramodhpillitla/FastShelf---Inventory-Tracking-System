@@ -54,8 +54,8 @@ def get_product(id:int, db: Session=Depends(get_db)):
     return "Product not found"
 
 @app.post("/product")
-def add_product(p: Product):
-    products.append(p)
+def add_product(p: Product, db: Session=Depends(get_db)):
+    db.add(database_models.Product(**p.model_dump))
     return p
 
 @app.patch("/product")
